@@ -1,0 +1,110 @@
+-- =====================================================================
+-- Yet to Ride: tests/verify_build.sql
+-- 14 checks that the build is complete and correct. Run after master.sql
+-- in the project user. Each check says what to expect.
+-- Run one at a time (Ctrl + Enter), or all together (F5).
+-- =====================================================================
+
+-- 1. Row counts
+--    Expect: CUSTOMERS 10, STATIONS 5, BIKES 25, BOOKINGS 15, AUDIT_ROWS 37
+SELECT 'CUSTOMERS' AS ITEM, COUNT(*) AS ROW_COUNT FROM CUSTOMER
+UNION ALL SELECT 'STATIONS',   COUNT(*) FROM STATION
+UNION ALL SELECT 'BIKES',      COUNT(*) FROM BIKE
+UNION ALL SELECT 'BOOKINGS',   COUNT(*) FROM BOOKING
+UNION ALL SELECT 'AUDIT_ROWS', COUNT(*) FROM BOOKING_AUDIT;
+
+-- 2. Invalid objects
+--    Expect: no rows
+SELECT OBJECT_TYPE, OBJECT_NAME, STATUS
+  FROM USER_OBJECTS
+ WHERE STATUS <> 'VALID';
+
+-- 3. Named constraints by type
+--    Expect: C 11 (CHECK), P 5 (primary key), R 6 (foreign key), U 2 (unique)
+SELECT CONSTRAINT_TYPE, COUNT(*)
+  FROM USER_CONSTRAINTS
+ WHERE CONSTRAINT_NAME NOT LIKE 'SYS%'
+ GROUP BY CONSTRAINT_TYPE
+ ORDER BY CONSTRAINT_TYPE;
+
+-- 4. All named constraints
+--    Expect: 24 rows (11 CK_, 6 FK_, 5 PK_, 2 UK_)
+SELECT TABLE_NAME, CONSTRAINT_NAME, CONSTRAINT_TYPE
+  FROM USER_CONSTRAINTS
+ WHERE CONSTRAINT_NAME NOT LIKE 'SYS%'
+ ORDER BY TABLE_NAME, CONSTRAINT_TYPE, CONSTRAINT_NAME;
+
+-- 5. The one-open-booking index
+--    Expect: UX_BOOKING_ONE_OPEN, UNIQUE, FUNCTION-BASED NORMAL
+SELECT INDEX_NAME, UNIQUENESS, INDEX_TYPE
+  FROM USER_INDEXES
+ WHERE INDEX_NAME = 'UX_BOOKING_ONE_OPEN';
+
+-- 6. Triggers
+--    Expect: 2 rows, both ENABLED
+SELECT TRIGGER_NAME, TRIGGER_TYPE, TRIGGERING_EVENT, STATUS
+  FROM USER_TRIGGERS;
+
+-- 7. No stored procedures, functions or packages
+--    Expect: no rows
+SELECT OBJECT_TYPE, OBJECT_NAME
+  FROM USER_OBJECTS
+ WHERE OBJECT_TYPE IN ('PROCEDURE', 'FUNCTION', 'PACKAGE', 'PACKAGE BODY');
+
+-- 8. Views
+--    Expect: 7 rows
+SELECT VIEW_NAME FROM USER_VIEWS ORDER BY VIEW_NAME;
+
+-- 9. Booking statuses
+--    Expect: ACTIVE 2, BOOKED 2, CANCELLED 2, COMPLETED 9
+SELECT BOOKING_STATUS, COUNT(*)
+  FROM BOOKING
+ GROUP BY BOOKING_STATUS
+ ORDER BY BOOKING_STATUS;
+
+-- 10. Bike statuses
+--     Expect: AVAILABLE 19, BOOKED 2, IN_USE 2, MAINTENANCE 2
+SELECT BIKE_STATUS, COUNT(*)
+  FROM BIKE
+ GROUP BY BIKE_STATUS
+ ORDER BY BIKE_STATUS;
+
+-- 11. Bike availability flags (V_BIKE_AVAILABILITY)
+--     Expect: IS_AVAILABLE YES 19, NO 6; IS_ELECTRIC YES 8, NO 17;
+--             IS_IN_MAINTENANCE YES 2, NO 23; IS_IN_USE YES 2, NO 23
+SELECT 'IS_AVAILABLE' AS FLAG, IS_AVAILABLE AS VALUE, COUNT(*) AS BIKES
+  FROM V_BIKE_AVAILABILITY GROUP BY IS_AVAILABLE
+UNION ALL
+SELECT 'IS_ELECTRIC', IS_ELECTRIC, COUNT(*)
+  FROM V_BIKE_AVAILABILITY GROUP BY IS_ELECTRIC
+UNION ALL
+SELECT 'IS_IN_MAINTENANCE', IS_IN_MAINTENANCE, COUNT(*)
+  FROM V_BIKE_AVAILABILITY GROUP BY IS_IN_MAINTENANCE
+UNION ALL
+SELECT 'IS_IN_USE', IS_IN_USE, COUNT(*)
+  FROM V_BIKE_AVAILABILITY GROUP BY IS_IN_USE
+ORDER BY 1, 2;
+
+-- 12. Professor's views 1 and 3: bikes available and free docks per station
+--     Expect V_STATION_AVAILABILITY  BIKES_AVAILABLE 5, 5, 3, 1, 5
+--       station 1: 5, 6, 8, 12, 17   station 2: 1, 9, 11, 13, 16
+--       station 3: 3, 7, 14          station 4: 2   (19, 20 in maintenance)
+--       station 5: 21, 22, 23, 24, 25
+--     Expect V_STATION_FREE_DOCKS    FREE_DOCKS 10, 14, 11, 11, 0;
+--       CAN_RETURN YES, YES, YES, YES, NO (station 5 full)
+SELECT * FROM V_STATION_AVAILABILITY ORDER BY STATION_ID;
+SELECT * FROM V_STATION_FREE_DOCKS ORDER BY STATION_ID;
+
+-- 13. Professor's view 2: active booking per customer
+--     Expect: customers 3, 5, 6 and 10 have ACTIVE_BOOKINGS 1 and
+--     CAN_BOOK NO; the other 6 customers have 0 and YES
+SELECT * FROM V_CUSTOMER_ACTIVE_BOOKING ORDER BY CUSTOMER_ID;
+
+-- 14. Audit rows by status change
+--     Expect: ACTIVE -> COMPLETED 9, BOOKED -> ACTIVE 11,
+--             BOOKED -> CANCELLED 2, NULL -> BOOKED 15 (total 37)
+SELECT NVL(OLD_STATUS, 'NULL') || ' -> ' || NEW_STATUS AS CHANGE, COUNT(*)
+  FROM BOOKING_AUDIT
+ GROUP BY NVL(OLD_STATUS, 'NULL') || ' -> ' || NEW_STATUS
+ ORDER BY 1;
+

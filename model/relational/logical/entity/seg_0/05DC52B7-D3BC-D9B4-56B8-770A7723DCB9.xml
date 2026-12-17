@@ -1,0 +1,118 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="05DC52B7-D3BC-D9B4-56B8-770A7723DCB9" name="BOOKING AUDIT">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[One row per booking status change; OLD_STATUS is null on creation]]></commentInRDBMS>
+<generatorID>6BE224AB-CCDA-312F-DA44-9FD2ED658FEC</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="BOOKING AUDIT ID" id="D86463B7-EA3F-0D50-D840-1B3ED5FF9966">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>10A1B05D-6925-B6D3-75C2-990AAE718511</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>33A7A1A5-E461-B38F-4330-CA2C9A73EEDD</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BOOKING ID" id="75F5A6FA-58EE-21C0-4DE4-8BD01AF9884B">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>2F3B3CED-3522-4DD0-DC67-013B73E64821</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<referedAttribute>291684B8-DF6E-F45D-AFC4-42D4DC747DC3</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>B8B1BF49-A653-149E-138F-13888830FDF2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="OLD STATUS" id="7448CCFC-83BE-A007-5AE2-8D51575B3A72">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>17033A9A-3098-7507-8814-E6CA66C862BF</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="NEW STATUS" id="DAC230D3-7E5A-0F3E-9793-5787319DD21B">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>41D502EA-8F9F-FED1-4E45-0BF52A2D9629</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CHANGED BY" id="42051B51-4560-1DA9-8D1D-84ACFCCBE485">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>9FC41E14-E32A-67A4-64EF-AC577CE564BE</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E8C775C4-9472-46F7-540A-D69E2BC1D901</domain>
+<defaultValue>USER</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CHANGED ON" id="9E99F1DB-12EC-5432-19B1-7E4BA489242A">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>D3BA225A-7EE5-7C36-4ABD-4311728BD327</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="7E51111D-3CAB-42D5-4AC0-6E977E05500F" name="PK BOOKING AUDIT">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>C30F8273-4E8F-E713-8B95-41709D6E05C8</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>D86463B7-EA3F-0D50-D840-1B3ED5FF9966</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

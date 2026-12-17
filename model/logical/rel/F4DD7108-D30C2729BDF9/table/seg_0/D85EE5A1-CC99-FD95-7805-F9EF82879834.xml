@@ -1,0 +1,139 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D85EE5A1-CC99-FD95-7805-F9EF82879834" name="CUSTOMER">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<commentInRDBMS><![CDATA[Registered riders with contact details and membership type]]></commentInRDBMS>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>1AE2D4BE-FACE-2317-B8BC-B3AC397553CE</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="CUSTOMER_ID" id="FFDF7800-265C-E543-71CD-D5BFB62C4B61">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>2DDC104C-9453-9092-A018-5364E9087F9C</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="FIRST_NAME" id="EEFAEA66-D78D-7956-6797-9744B484575E">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>2A4D9B20-F0C6-3A57-25CF-783D26CA4FDF</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E8C775C4-9472-46F7-540A-D69E2BC1D901</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="LAST_NAME" id="DC0BEC84-BFD3-8130-CACF-F2BB74E063BF">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>39E0F458-4602-EB6F-1BF6-361D07F06ED2</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E8C775C4-9472-46F7-540A-D69E2BC1D901</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="EMAIL" id="5DA1DAD8-7CBB-DDCE-454A-08B06A8B3106">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>AFC9BC4A-AAAB-BAED-5293-895E81E7A21E</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>559C243B-DBB7-5517-99F6-B7FDD31618EB</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PHONE" id="7DC0720E-F3E1-CB1E-BE5F-734630465B87">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>9682E597-E884-09A8-CE1E-8368E0ED96C2</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>CC94376C-50AD-79E6-F2F0-288743D912AB</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="MEMBERSHIP_TYPE" id="221D0BF2-C1D1-6BEF-1ED3-A6A70B037006">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>2C7D2E0F-CA63-64F3-462C-E100E991F8BD</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CREATED_DATE" id="8B13325D-1A21-D8C9-78C5-5840404F2012">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>95A5F078-7BF6-6770-A7A9-4D63B0D61AAC</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="022131F0-8984-611F-9B2E-6BEDAB0B0762" name="PK_CUSTOMER">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>049CC86C-06ED-8313-235E-0C301FA98CAF</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FFDF7800-265C-E543-71CD-D5BFB62C4B61"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3CE8D0D0-78C8-EE1B-CCF7-B3350AC22151" name="UK_CUSTOMER_EMAIL">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>EA866ABE-A37A-9479-E2E1-F91FCB707AC1</importedID>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="5DA1DAD8-7CBB-DDCE-454A-08B06A8B3106"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_CUSTOMER_MEMBERSHIP_TYPE" directorySegmentName="seg_0" id="DF340EBC-070F-4F9A-991F-B8F752809BF5">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>FEB9C6B7-4537-73D8-BE69-E7FBCBDE6EC6</importedID>
+<rule><![CDATA[MEMBERSHIP_TYPE IN ('GUEST', 'MEMBER')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

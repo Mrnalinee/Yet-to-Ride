@@ -1,0 +1,231 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="8A41306F-A059-50F6-1B91-D03DE7E4D84E" name="BOOKING">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<commentInRDBMS><![CDATA[Bookings; drop-off station and times stay null until the ride reaches that stage]]></commentInRDBMS>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>BEA12D58-EBC3-81CE-0DDD-DB8CF4D4B94C</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="BOOKING_ID" id="FD190BF8-F03F-8C16-4840-747EC0530F94">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>2D93A26D-A636-1A1B-E0D5-1327C2015A15</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>B8B1BF49-A653-149E-138F-13888830FDF2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="CUSTOMER_ID" id="E12D2768-0568-121A-BB3A-802E925D4DFA">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>86C440B1-8DB5-B42B-5F42-D7D87C16C716</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="521534C9-3DDB-B9FB-856C-711B446F3A53" referredColumn="FFDF7800-265C-E543-71CD-D5BFB62C4B61"/>
+</associations>
+</Column>
+<Column name="BIKE_ID" id="72696E20-00B9-FC03-54CD-7F1C01414262">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>F0EEEE01-F949-9FD3-8FF2-ED7EC85EA913</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="595C49B7-E5A3-3477-EFA6-7E30CE12926D" referredColumn="BA984CCF-B607-7F65-B3CD-8CDB390A56B7"/>
+</associations>
+</Column>
+<Column name="PICKUP_STATION_ID" id="ABC35F25-52AC-9B7D-585E-E8621C1D337F">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>4E605BB6-8D78-F48D-9F2E-74524EEDC56A</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="650D3FD8-523A-6467-7D8A-0AAC2BB832F1" referredColumn="E927E3DB-A87E-25EF-52DA-3676B57120B6"/>
+</associations>
+</Column>
+<Column name="DROPOFF_STATION_ID" id="C0C7D1FA-2AD3-0227-4082-75A9ECC50729">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>4BBF5B0A-BCDB-D14C-123C-E31B59E13386</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="AF7CE1DB-596D-A9C6-B8B6-7CB794ECCA45" referredColumn="E927E3DB-A87E-25EF-52DA-3676B57120B6"/>
+</associations>
+</Column>
+<Column name="BOOKING_TIME" id="5FCE75E9-4F93-81DC-32B6-CEDE5D303972">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>025BBC3D-99DD-D895-263D-509B5E9AC0CD</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PICKUP_TIME" id="FC94C856-D926-A791-2E3D-C6FA84526EB5">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>2A12ED69-84B8-C3CD-2495-2F42FC451785</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="DROPOFF_TIME" id="6651098A-8EAC-39FE-4289-09E9D479C6E4">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>32C7D8C7-6DB4-3DCC-C6D2-E3B4CA01F5BB</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="BOOKING_STATUS" id="A11A2DFE-A4C7-0CB9-2A30-5155A019CB75">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>94D60A69-9A04-7D88-DD47-0592DCDB0B74</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<defaultValue>&apos;BOOKED&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="6108EF6F-8C5F-8042-4E8B-D7C9290BF8D0" name="PK_BOOKING">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>0EAD03C7-5BA1-2032-846A-C83310FEE959</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="FD190BF8-F03F-8C16-4840-747EC0530F94"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BC47A205-4220-C9DD-7C70-A10FB74D28B5" name="FK_BOOKING_BIKE">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="72696E20-00B9-FC03-54CD-7F1C01414262"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="1493BCA0-F56C-1BB4-9BDE-C94873BC249A" name="FK_BOOKING_CUSTOMER">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="E12D2768-0568-121A-BB3A-802E925D4DFA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C48C1022-6148-9B05-2774-0E4BFD7877E6" name="FK_BOOKING_DROPOFF_STATION">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C0C7D1FA-2AD3-0227-4082-75A9ECC50729"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="D906A808-02A2-0540-FEBA-70C323D730AA" name="FK_BOOKING_PICKUP_STATION">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="ABC35F25-52AC-9B7D-585E-E8621C1D337F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_BOOKING_STATUS" directorySegmentName="seg_0" id="A8DEADC5-C011-7114-436E-B168C27D07E0">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>B02E074B-1778-91A3-E5CD-FBE3627485DF</importedID>
+<rule><![CDATA[BOOKING_STATUS IN ('BOOKED', 'ACTIVE', 'COMPLETED', 'CANCELLED')]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_BOOKING_PICKUP_TIME" directorySegmentName="seg_0" id="3764A8CF-BC3F-EDAE-F975-E9452233595C">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>A8A3DFFA-CEFC-BEF3-85F7-6CE47CF52B6B</importedID>
+<rule><![CDATA[PICKUP_TIME IS NULL OR PICKUP_TIME > BOOKING_TIME]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_BOOKING_DROPOFF_TIME" directorySegmentName="seg_0" id="737BEF8A-9AEF-7784-9F43-6218D4A07865">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>82EC0A1C-B0CE-87B2-7D87-CE695D11FF89</importedID>
+<rule><![CDATA[DROPOFF_TIME IS NULL OR DROPOFF_TIME > PICKUP_TIME]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_BOOKING_LIFECYCLE" directorySegmentName="seg_0" id="181B771B-BF13-A284-E4DA-8A6AAF57E60A">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>BB3BC7CF-4A02-4AD4-3ABC-F8EC526B3FBE</importedID>
+<rule><![CDATA[(BOOKING_STATUS = 'BOOKED' AND PICKUP_TIME IS NULL AND DROPOFF_TIME IS NULL AND DROPOFF_STATION_ID IS NULL) OR (BOOKING_STATUS = 'ACTIVE' AND PICKUP_TIME IS NOT NULL AND DROPOFF_TIME IS NULL AND DROPOFF_STATION_ID IS NULL) OR (BOOKING_STATUS = 'COMPLETED' AND PICKUP_TIME IS NOT NULL AND DROPOFF_TIME IS NOT NULL AND DROPOFF_STATION_ID IS NOT NULL) OR (BOOKING_STATUS = 'CANCELLED' AND PICKUP_TIME IS NULL AND DROPOFF_TIME IS NULL AND DROPOFF_STATION_ID IS NULL)]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

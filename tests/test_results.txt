@@ -1,0 +1,763 @@
+================================================================
+HAPPY PATH
+================================================================
+--- H1: register a new GUEST customer
+
+1 row inserted.
+
+
+Commit complete.
+
+
+CUSTOMER_ID FIRST_NAME                                         LAST_NAME                                          MEMBERSHIP CREATED_D
+----------- -------------------------------------------------- -------------------------------------------------- ---------- ---------
+         11 Test                                               Rider                                              GUEST      13-DEC-26
+
+--- Before H2: the new customer can book (expect ACTIVE_BOOKINGS 0, CAN_BOOK YES)
+
+CUSTOMER_ID CUSTOMER_NAME                                                                                         ACTIVE_BOOKINGS ACTIVE_BOOKING_ID BOOKING_ST    BIKE_ID CAN
+----------- ----------------------------------------------------------------------------------------------------- --------------- ----------------- ---------- ---------- ---
+         11 Test Rider                                                                                                          0                                         YES
+
+--- Station 1 before H2
+
+STATION_ID STATION_NAME                                                                                         STATION_ST BIKES_AVAILABLE CLASSIC_AVAILABLE ELECTRIC_AVAILABLE
+---------- ---------------------------------------------------------------------------------------------------- ---------- --------------- ----------------- ------------------
+AVAILABLE_BIKE_IDS                                                                                                                                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                   5                 3                  2 
+5, 6, 8, 12, 17                                                                                                                                                                                                             
+
+
+
+STATION_ID STATION_NAME                                                                                         STATION_ST   CAPACITY BIKES_DOCKED FREE_DOCKS CAN
+---------- ---------------------------------------------------------------------------------------------------- ---------- ---------- ------------ ---------- ---
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE             15            5         10 YES
+
+--- H2: book an AVAILABLE bike at station 1 (plain INSERT, as in flows/book_bike.sql)
+H2 booked: booking 16, bike 5
+
+
+PL/SQL procedure successfully completed.
+
+Expect: BOOKED, pickup and drop-off columns null
+
+BOOKING_ID    BIKE_ID PICKUP_STATION_ID BOOKING_ST PICKUP_TI DROPOFF_T DROPOFF_STATION_ID
+---------- ---------- ----------------- ---------- --------- --------- ------------------
+        16          5                 1 BOOKED                                           
+
+Expect: bike BOOKED and still at station 1, IS_AVAILABLE NO, IS_BOOKED YES
+
+   BIKE_ID BIKE_TYPE  IS_ BIKE_STATUS  IS_ IS_ CURRENT_STATION
+---------- ---------- --- ------------ --- --- ----------------------------------------------------------------------------------------------------
+RIDER_NAME                                                                                           
+-----------------------------------------------------------------------------------------------------
+         5 CLASSIC    NO  BOOKED       NO  YES Copley Square - Dartmouth St at Boylston St                                                          
+Test Rider                                                                                           
+
+
+Expect: one audit row, NULL -> BOOKED
+
+BOOKING_ID OLD_STATUS NEW_STATUS CHANGED_BY                                        
+---------- ---------- ---------- --------------------------------------------------
+        16            BOOKED     YETTORIDE                                         
+
+Expect: the booking is listed in V_OPEN_BOOKINGS
+
+BOOKING_ID CUSTOMER_NAME                                                                                            BIKE_ID BIKE_TYPE
+---------- ----------------------------------------------------------------------------------------------------- ---------- ----------
+PICKUP_STATION_NAME                                                                                  BOOKING_ST BOOKING_T PICKUP_TI MINUTES_OPEN
+---------------------------------------------------------------------------------------------------- ---------- --------- --------- ------------
+        16 Test Rider                                                                                                     5 CLASSIC    
+Copley Square - Dartmouth St at Boylston St                                                          BOOKED     13-DEC-26                      0
+
+
+Expect: BIKES_AVAILABLE down by one and the bike gone from AVAILABLE_BIKE_IDS; FREE_DOCKS unchanged
+
+STATION_ID STATION_NAME                                                                                         STATION_ST BIKES_AVAILABLE CLASSIC_AVAILABLE ELECTRIC_AVAILABLE
+---------- ---------------------------------------------------------------------------------------------------- ---------- --------------- ----------------- ------------------
+AVAILABLE_BIKE_IDS                                                                                                                                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                   4                 2                  2 
+6, 8, 12, 17                                                                                                                                                                                                                
+
+
+
+STATION_ID STATION_NAME                                                                                         STATION_ST   CAPACITY BIKES_DOCKED FREE_DOCKS CAN
+---------- ---------------------------------------------------------------------------------------------------- ---------- ---------- ------------ ---------- ---
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE             15            5         10 YES
+
+Expect: the customer now has ACTIVE_BOOKINGS 1 and CAN_BOOK NO
+
+CUSTOMER_ID CUSTOMER_NAME                                                                                         ACTIVE_BOOKINGS ACTIVE_BOOKING_ID BOOKING_ST    BIKE_ID CAN
+----------- ----------------------------------------------------------------------------------------------------- --------------- ----------------- ---------- ---------- ---
+         11 Test Rider                                                                                                          1                16 BOOKED              5 NO 
+
+--- H3: pick up the bike (2 seconds later; plain UPDATE, as in flows/pickup_bike.sql)
+
+PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+
+Commit complete.
+
+Expect: ACTIVE with PICKUP_TIME set
+
+BOOKING_ID BOOKING_ST BOOKING_T PICKUP_TI
+---------- ---------- --------- ---------
+        16 ACTIVE     13-DEC-26 13-DEC-26
+
+Expect: bike IN_USE, IS_IN_USE YES, CURRENT_STATION 'On a ride'
+
+   BIKE_ID BIKE_STATUS  IS_ CURRENT_STATION_ID CURRENT_STATION
+---------- ------------ --- ------------------ ----------------------------------------------------------------------------------------------------
+BOOKED_FROM_STATION                                                                                 
+----------------------------------------------------------------------------------------------------
+         5 IN_USE       YES                    On a ride                                                                                            
+Copley Square - Dartmouth St at Boylston St                                                         
+
+
+Expect: FREE_DOCKS at station 1 up by one
+
+STATION_ID STATION_NAME                                                                                         STATION_ST   CAPACITY BIKES_DOCKED FREE_DOCKS CAN
+---------- ---------------------------------------------------------------------------------------------------- ---------- ---------- ------------ ---------- ---
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE             15            4         11 YES
+
+--- Station 3 before H4
+
+STATION_ID STATION_NAME                                                                                         STATION_ST   CAPACITY BIKES_DOCKED FREE_DOCKS CAN
+---------- ---------------------------------------------------------------------------------------------------- ---------- ---------- ------------ ---------- ---
+         3 Boston Common - Tremont St                                                                           ACTIVE             15            4         11 YES
+
+--- H4: drop off at station 3 (2 seconds later; plain UPDATE, as in flows/dropoff_bike.sql)
+
+PL/SQL procedure successfully completed.
+
+
+1 row updated.
+
+
+Commit complete.
+
+Expect: COMPLETED with drop-off station 3 and time set
+
+BOOKING_ID BOOKING_ST DROPOFF_STATION_ID DROPOFF_T
+---------- ---------- ------------------ ---------
+        16 COMPLETED                   3 13-DEC-26
+
+Expect: bike AVAILABLE at station 3, IS_AVAILABLE YES, IS_IN_USE NO
+
+   BIKE_ID BIKE_STATUS  IS_ IS_ CURRENT_STATION                                                                                     
+---------- ------------ --- --- ----------------------------------------------------------------------------------------------------
+         5 AVAILABLE    YES NO  Boston Common - Tremont St                                                                          
+
+Expect: FREE_DOCKS at station 3 down by one; the bike now in station 3's AVAILABLE_BIKE_IDS
+
+STATION_ID STATION_NAME                                                                                         STATION_ST   CAPACITY BIKES_DOCKED FREE_DOCKS CAN
+---------- ---------------------------------------------------------------------------------------------------- ---------- ---------- ------------ ---------- ---
+         3 Boston Common - Tremont St                                                                           ACTIVE             15            5         10 YES
+
+
+STATION_ID STATION_NAME                                                                                         STATION_ST BIKES_AVAILABLE CLASSIC_AVAILABLE ELECTRIC_AVAILABLE
+---------- ---------------------------------------------------------------------------------------------------- ---------- --------------- ----------------- ------------------
+AVAILABLE_BIKE_IDS                                                                                                                                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         3 Boston Common - Tremont St                                                                           ACTIVE                   4                 3                  1 
+3, 5, 7, 14                                                                                                                                                                                                                 
+
+
+Expect: ride finished, so the customer can book again (ACTIVE_BOOKINGS 0, CAN_BOOK YES)
+
+CUSTOMER_ID CUSTOMER_NAME                                                                                         ACTIVE_BOOKINGS ACTIVE_BOOKING_ID BOOKING_ST    BIKE_ID CAN
+----------- ----------------------------------------------------------------------------------------------------- --------------- ----------------- ---------- ---------- ---
+         11 Test Rider                                                                                                          0                                         YES
+
+Expect: three audit rows NULL -> BOOKED -> ACTIVE -> COMPLETED
+
+BOOKING_ID OLD_STATUS NEW_STATUS
+---------- ---------- ----------
+        16            BOOKED    
+        16 BOOKED     ACTIVE    
+        16 ACTIVE     COMPLETED 
+
+Expect: RIDE_MINUTES shown (0 for a 2-second ride)
+
+CUSTOMER_NAME                                                                                         BOOKING_ID PICKUP_STATION_NAME
+----------------------------------------------------------------------------------------------------- ---------- ----------------------------------------------------------------------------------------------------
+DROPOFF_STATION_NAME                                                                                 RIDE_MINUTES BOOKING_ST
+---------------------------------------------------------------------------------------------------- ------------ ----------
+Test Rider                                                                                                    16 Copley Square - Dartmouth St at Boylston St                                                          
+Boston Common - Tremont St                                                                                      0 COMPLETED 
+
+
+--- H5: book a bike for customer 4 at station 2, then cancel it straight away (within 5 minutes)
+H5 booked and cancelled: booking 17
+
+
+PL/SQL procedure successfully completed.
+
+Expect: CANCELLED; bike AVAILABLE at station 2
+
+BOOKING_ID BOOKING_ST    BIKE_ID BIKE_STATUS  CURRENT_STATION_ID
+---------- ---------- ---------- ------------ ------------------
+        17 CANCELLED           1 AVAILABLE                     2
+
+Expect: two audit rows NULL -> BOOKED -> CANCELLED
+
+BOOKING_ID OLD_STATUS NEW_STATUS
+---------- ---------- ----------
+        17            BOOKED    
+        17 BOOKED     CANCELLED 
+
+--- H6: all seven views
+V_STATION_AVAILABILITY (professor's view 1: available bikes per station)
+
+STATION_ID STATION_NAME                                                                                         STATION_ST BIKES_AVAILABLE CLASSIC_AVAILABLE ELECTRIC_AVAILABLE
+---------- ---------------------------------------------------------------------------------------------------- ---------- --------------- ----------------- ------------------
+AVAILABLE_BIKE_IDS                                                                                                                                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                   4                 2                  2 
+6, 8, 12, 17                                                                                                                                                                                                                
+
+         2 South Station - Atlantic Ave                                                                         ACTIVE                   5                 4                  1 
+1, 9, 11, 13, 16                                                                                                                                                                                                            
+
+         3 Boston Common - Tremont St                                                                           ACTIVE                   4                 3                  1 
+3, 5, 7, 14                                                                                                                                                                                                                 
+
+         4 Northeastern University - Huntington Ave                                                             ACTIVE                   1                 1                  0 
+2                                                                                                                                                                                                                           
+
+         5 Fenway Park - Lansdowne St                                                                           ACTIVE                   5                 3                  2 
+21, 22, 23, 24, 25                                                                                                                                                                                                          
+
+
+V_CUSTOMER_ACTIVE_BOOKING (professor's view 2: can each customer book?)
+
+CUSTOMER_ID CUSTOMER_NAME                                                                                         ACTIVE_BOOKINGS ACTIVE_BOOKING_ID BOOKING_ST    BIKE_ID CAN
+----------- ----------------------------------------------------------------------------------------------------- --------------- ----------------- ---------- ---------- ---
+          1 Aisha Patel                                                                                                         0                                         YES
+          2 Liam OConnor                                                                                                        0                                         YES
+          3 Sofia Martinez                                                                                                      1                12 ACTIVE              4 NO 
+          4 Noah Kim                                                                                                            0                                         YES
+          5 Emma Johnson                                                                                                        1                14 BOOKED             15 NO 
+          6 Ravi Sharma                                                                                                         1                15 BOOKED             18 NO 
+          7 Olivia Chen                                                                                                         0                                         YES
+          8 Mateo Rossi                                                                                                         0                                         YES
+          9 Grace Nguyen                                                                                                        0                                         YES
+         10 Daniel Brooks                                                                                                       1                13 ACTIVE             10 NO 
+         11 Test Rider                                                                                                          0                                         YES
+
+11 rows selected. 
+
+V_STATION_FREE_DOCKS (professor's view 3: free docks, can a bike be returned?)
+
+STATION_ID STATION_NAME                                                                                         STATION_ST   CAPACITY BIKES_DOCKED FREE_DOCKS CAN
+---------- ---------------------------------------------------------------------------------------------------- ---------- ---------- ------------ ---------- ---
+         1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE             15            4         11 YES
+         2 South Station - Atlantic Ave                                                                         ACTIVE             19            5         14 YES
+         3 Boston Common - Tremont St                                                                           ACTIVE             15            5         10 YES
+         4 Northeastern University - Huntington Ave                                                             ACTIVE             15            4         11 YES
+         5 Fenway Park - Lansdowne St                                                                           ACTIVE              5            5          0 NO 
+
+Check: CAN_BOOK is NO exactly for customers with an open booking (expect no rows)
+no rows selected
+Check: the station counts match V_BIKE_AVAILABILITY (expect no rows)
+no rows selected
+V_CUSTOMER_BOOKING_HISTORY
+
+CUSTOMER_ID CUSTOMER_NAME                                                                                         MEMBERSHIP BOOKING_ID    BIKE_ID BIKE_TYPE
+----------- ----------------------------------------------------------------------------------------------------- ---------- ---------- ---------- ----------
+PICKUP_STATION_NAME                                                                                  DROPOFF_STATION_NAME                                                                                 BOOKING_T
+---------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------- ---------
+PICKUP_TI DROPOFF_T RIDE_MINUTES BOOKING_ST
+--------- --------- ------------ ----------
+          1 Aisha Patel                                                                                           MEMBER              1          1 CLASSIC    
+Copley Square - Dartmouth St at Boylston St                                                          South Station - Atlantic Ave                                                                         16-NOV-26 
+16-NOV-26 16-NOV-26           25 COMPLETED 
+
+          1 Aisha Patel                                                                                           MEMBER              6          8 CLASSIC    
+South Station - Atlantic Ave                                                                         Copley Square - Dartmouth St at Boylston St                                                          22-NOV-26 
+22-NOV-26 22-NOV-26           25 COMPLETED 
+
+          2 Liam OConnor                                                                                          GUEST               2          7 CLASSIC    
+South Station - Atlantic Ave                                                                         Boston Common - Tremont St                                                                           17-NOV-26 
+17-NOV-26 17-NOV-26           36 COMPLETED 
+
+          2 Liam OConnor                                                                                          GUEST              11         14 CLASSIC    
+Boston Common - Tremont St                                                                                                                                                                                13-DEC-26 
+                                 CANCELLED 
+
+          3 Sofia Martinez                                                                                        MEMBER              3         12 ELECTRIC   
+Boston Common - Tremont St                                                                           Copley Square - Dartmouth St at Boylston St                                                          18-NOV-26 
+18-NOV-26 18-NOV-26           22 COMPLETED 
+
+          3 Sofia Martinez                                                                                        MEMBER             12          4 CLASSIC    
+Copley Square - Dartmouth St at Boylston St                                                                                                                                                               13-DEC-26 
+13-DEC-26                        ACTIVE    
+
+          4 Noah Kim                                                                                              GUEST               4         16 CLASSIC    
+Northeastern University - Huntington Ave                                                             South Station - Atlantic Ave                                                                         19-NOV-26 
+19-NOV-26 19-NOV-26           35 COMPLETED 
+
+          4 Noah Kim                                                                                              GUEST              17          1 CLASSIC    
+South Station - Atlantic Ave                                                                                                                                                                              13-DEC-26 
+                                 CANCELLED 
+
+          5 Emma Johnson                                                                                          MEMBER              5          2 CLASSIC    
+Copley Square - Dartmouth St at Boylston St                                                          Northeastern University - Huntington Ave                                                             21-NOV-26 
+21-NOV-26 21-NOV-26           43 COMPLETED 
+
+          5 Emma Johnson                                                                                          MEMBER             14         15 ELECTRIC   
+Boston Common - Tremont St                                                                                                                                                                                13-DEC-26 
+                                 BOOKED    
+
+          6 Ravi Sharma                                                                                           MEMBER              7         13 CLASSIC    
+Boston Common - Tremont St                                                                           South Station - Atlantic Ave                                                                         24-NOV-26 
+24-NOV-26 24-NOV-26           24 COMPLETED 
+
+          6 Ravi Sharma                                                                                           MEMBER             15         18 ELECTRIC   
+Northeastern University - Huntington Ave                                                                                                                                                                  13-DEC-26 
+                                 BOOKED    
+
+          7 Olivia Chen                                                                                           GUEST               8          3 ELECTRIC   
+Copley Square - Dartmouth St at Boylston St                                                          Boston Common - Tremont St                                                                           25-NOV-26 
+25-NOV-26 25-NOV-26           47 COMPLETED 
+
+          8 Mateo Rossi                                                                                           MEMBER              9         17 CLASSIC    
+Northeastern University - Huntington Ave                                                             Copley Square - Dartmouth St at Boylston St                                                          27-NOV-26 
+27-NOV-26 27-NOV-26           31 COMPLETED 
+
+          9 Grace Nguyen                                                                                          GUEST              10          9 ELECTRIC   
+South Station - Atlantic Ave                                                                                                                                                                              13-DEC-26 
+                                 CANCELLED 
+
+         10 Daniel Brooks                                                                                         MEMBER             13         10 CLASSIC    
+South Station - Atlantic Ave                                                                                                                                                                              13-DEC-26 
+13-DEC-26                        ACTIVE    
+
+         11 Test Rider                                                                                            GUEST              16          5 CLASSIC    
+Copley Square - Dartmouth St at Boylston St                                                          Boston Common - Tremont St                                                                           13-DEC-26 
+13-DEC-26 13-DEC-26            0 COMPLETED 
+
+
+17 rows selected. 
+
+V_OPEN_BOOKINGS (expect only BOOKED and ACTIVE rows)
+
+BOOKING_ID CUSTOMER_NAME                                                                                            BIKE_ID BIKE_TYPE
+---------- ----------------------------------------------------------------------------------------------------- ---------- ----------
+PICKUP_STATION_NAME                                                                                  BOOKING_ST BOOKING_T PICKUP_TI MINUTES_OPEN
+---------------------------------------------------------------------------------------------------- ---------- --------- --------- ------------
+        12 Sofia Martinez                                                                                                 4 CLASSIC    
+Copley Square - Dartmouth St at Boylston St                                                          ACTIVE     13-DEC-26 13-DEC-26           91
+
+        13 Daniel Brooks                                                                                                 10 CLASSIC    
+South Station - Atlantic Ave                                                                         ACTIVE     13-DEC-26 13-DEC-26           46
+
+        14 Emma Johnson                                                                                                  15 ELECTRIC   
+Boston Common - Tremont St                                                                           BOOKED     13-DEC-26                     31
+
+        15 Ravi Sharma                                                                                                   18 ELECTRIC   
+Northeastern University - Huntington Ave                                                             BOOKED     13-DEC-26                     21
+
+
+V_BIKE_USAGE (status counts add up to TOTAL_BOOKINGS)
+
+   BIKE_ID BIKE_TYPE  BIKE_STATUS  CURRENT_STATION_NAME                                                                                 TOTAL_BOOKINGS BOOKED_COUNT ACTIVE_COUNT COMPLETED_COUNT CANCELLED_COUNT
+---------- ---------- ------------ ---------------------------------------------------------------------------------------------------- -------------- ------------ ------------ --------------- ---------------
+TOTAL_RIDE_MINUTES LAST_RIDE
+------------------ ---------
+         1 CLASSIC    AVAILABLE    South Station - Atlantic Ave                                                                                      2            0            0               1               1 
+                25 16-NOV-26
+
+         2 CLASSIC    AVAILABLE    Northeastern University - Huntington Ave                                                                          1            0            0               1               0 
+                43 21-NOV-26
+
+         3 ELECTRIC   AVAILABLE    Boston Common - Tremont St                                                                                        1            0            0               1               0 
+                47 25-NOV-26
+
+         4 CLASSIC    IN_USE                                                                                                                         1            0            1               0               0 
+                 0          
+
+         5 CLASSIC    AVAILABLE    Boston Common - Tremont St                                                                                        1            0            0               1               0 
+                 0 13-DEC-26
+
+         6 ELECTRIC   AVAILABLE    Copley Square - Dartmouth St at Boylston St                                                                       0            0            0               0               0 
+                 0          
+
+         7 CLASSIC    AVAILABLE    Boston Common - Tremont St                                                                                        1            0            0               1               0 
+                36 17-NOV-26
+
+         8 CLASSIC    AVAILABLE    Copley Square - Dartmouth St at Boylston St                                                                       1            0            0               1               0 
+                25 22-NOV-26
+
+         9 ELECTRIC   AVAILABLE    South Station - Atlantic Ave                                                                                      1            0            0               0               1 
+                 0          
+
+        10 CLASSIC    IN_USE                                                                                                                         1            0            1               0               0 
+                 0          
+
+        11 CLASSIC    AVAILABLE    South Station - Atlantic Ave                                                                                      0            0            0               0               0 
+                 0          
+
+        12 ELECTRIC   AVAILABLE    Copley Square - Dartmouth St at Boylston St                                                                       1            0            0               1               0 
+                22 18-NOV-26
+
+        13 CLASSIC    AVAILABLE    South Station - Atlantic Ave                                                                                      1            0            0               1               0 
+                24 24-NOV-26
+
+        14 CLASSIC    AVAILABLE    Boston Common - Tremont St                                                                                        1            0            0               0               1 
+                 0          
+
+        15 ELECTRIC   BOOKED       Boston Common - Tremont St                                                                                        1            1            0               0               0 
+                 0          
+
+        16 CLASSIC    AVAILABLE    South Station - Atlantic Ave                                                                                      1            0            0               1               0 
+                35 19-NOV-26
+
+        17 CLASSIC    AVAILABLE    Copley Square - Dartmouth St at Boylston St                                                                       1            0            0               1               0 
+                31 27-NOV-26
+
+        18 ELECTRIC   BOOKED       Northeastern University - Huntington Ave                                                                          1            1            0               0               0 
+                 0          
+
+        19 CLASSIC    MAINTENANCE  Northeastern University - Huntington Ave                                                                          0            0            0               0               0 
+                 0          
+
+        20 CLASSIC    MAINTENANCE  Northeastern University - Huntington Ave                                                                          0            0            0               0               0 
+                 0          
+
+        21 ELECTRIC   AVAILABLE    Fenway Park - Lansdowne St                                                                                        0            0            0               0               0 
+                 0          
+
+        22 CLASSIC    AVAILABLE    Fenway Park - Lansdowne St                                                                                        0            0            0               0               0 
+                 0          
+
+        23 CLASSIC    AVAILABLE    Fenway Park - Lansdowne St                                                                                        0            0            0               0               0 
+                 0          
+
+        24 ELECTRIC   AVAILABLE    Fenway Park - Lansdowne St                                                                                        0            0            0               0               0 
+                 0          
+
+        25 CLASSIC    AVAILABLE    Fenway Park - Lansdowne St                                                                                        0            0            0               0               0 
+                 0          
+
+
+25 rows selected. 
+
+V_BIKE_AVAILABILITY (one row per bike, with YES/NO flags)
+
+   BIKE_ID BIKE_TYPE  IS_ BIKE_STATUS  IS_ IS_ IS_ IS_ CURRENT_STATION_ID CURRENT_STATION                                                                                      STATION_ST OPEN_BOOKING_ID
+---------- ---------- --- ------------ --- --- --- --- ------------------ ---------------------------------------------------------------------------------------------------- ---------- ---------------
+RIDER_NAME                                                                                            BOOKED_FROM_STATION                                                                                  PICKUP_TI
+----------------------------------------------------------------------------------------------------- ---------------------------------------------------------------------------------------------------- ---------
+         1 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   2 South Station - Atlantic Ave                                                                         ACTIVE                     
+                                                                                                                                                                                                                    
+
+         2 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   4 Northeastern University - Huntington Ave                                                             ACTIVE                     
+                                                                                                                                                                                                                    
+
+         3 ELECTRIC   YES AVAILABLE    YES NO  NO  NO                   3 Boston Common - Tremont St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+         4 CLASSIC    NO  IN_USE       NO  NO  NO  YES                    On a ride                                                                                                                    12 
+Sofia Martinez                                                                                        Copley Square - Dartmouth St at Boylston St                                                          13-DEC-26
+
+         5 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   3 Boston Common - Tremont St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+         6 ELECTRIC   YES AVAILABLE    YES NO  NO  NO                   1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                     
+                                                                                                                                                                                                                    
+
+         7 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   3 Boston Common - Tremont St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+         8 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                     
+                                                                                                                                                                                                                    
+
+         9 ELECTRIC   YES AVAILABLE    YES NO  NO  NO                   2 South Station - Atlantic Ave                                                                         ACTIVE                     
+                                                                                                                                                                                                                    
+
+        10 CLASSIC    NO  IN_USE       NO  NO  NO  YES                    On a ride                                                                                                                    13 
+Daniel Brooks                                                                                         South Station - Atlantic Ave                                                                         13-DEC-26
+
+        11 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   2 South Station - Atlantic Ave                                                                         ACTIVE                     
+                                                                                                                                                                                                                    
+
+        12 ELECTRIC   YES AVAILABLE    YES NO  NO  NO                   1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                     
+                                                                                                                                                                                                                    
+
+        13 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   2 South Station - Atlantic Ave                                                                         ACTIVE                     
+                                                                                                                                                                                                                    
+
+        14 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   3 Boston Common - Tremont St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+        15 ELECTRIC   YES BOOKED       NO  NO  YES NO                   3 Boston Common - Tremont St                                                                           ACTIVE                  14 
+Emma Johnson                                                                                          Boston Common - Tremont St                                                                                    
+
+        16 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   2 South Station - Atlantic Ave                                                                         ACTIVE                     
+                                                                                                                                                                                                                    
+
+        17 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   1 Copley Square - Dartmouth St at Boylston St                                                          ACTIVE                     
+                                                                                                                                                                                                                    
+
+        18 ELECTRIC   YES BOOKED       NO  NO  YES NO                   4 Northeastern University - Huntington Ave                                                             ACTIVE                  15 
+Ravi Sharma                                                                                           Northeastern University - Huntington Ave                                                                      
+
+        19 CLASSIC    NO  MAINTENANCE  NO  YES NO  NO                   4 Northeastern University - Huntington Ave                                                             ACTIVE                     
+                                                                                                                                                                                                                    
+
+        20 CLASSIC    NO  MAINTENANCE  NO  YES NO  NO                   4 Northeastern University - Huntington Ave                                                             ACTIVE                     
+                                                                                                                                                                                                                    
+
+        21 ELECTRIC   YES AVAILABLE    YES NO  NO  NO                   5 Fenway Park - Lansdowne St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+        22 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   5 Fenway Park - Lansdowne St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+        23 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   5 Fenway Park - Lansdowne St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+        24 ELECTRIC   YES AVAILABLE    YES NO  NO  NO                   5 Fenway Park - Lansdowne St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+        25 CLASSIC    NO  AVAILABLE    YES NO  NO  NO                   5 Fenway Park - Lansdowne St                                                                           ACTIVE                     
+                                                                                                                                                                                                                    
+
+
+25 rows selected. 
+
+Check: IS_IN_USE is YES exactly for IN_USE bikes (expect no rows)
+no rows selected
+Check: IS_ELECTRIC is YES exactly for ELECTRIC bikes (expect no rows)
+no rows selected
+Check: no MAINTENANCE bike is shown as available (expect no rows)
+no rows selected
+Check: IS_AVAILABLE is YES exactly for AVAILABLE bikes at ACTIVE stations (expect no rows)
+no rows selected
+Check: bikes at an INACTIVE station are not available (station 4 set INACTIVE, then rolled back)
+
+1 row updated.
+
+Expect: every bike at station 4 shows IS_AVAILABLE NO
+
+   BIKE_ID BIKE_STATUS  CURRENT_STATION                                                                                      STATION_ST IS_
+---------- ------------ ---------------------------------------------------------------------------------------------------- ---------- ---
+         2 AVAILABLE    Northeastern University - Huntington Ave                                                             INACTIVE   NO 
+        18 BOOKED       Northeastern University - Huntington Ave                                                             INACTIVE   NO 
+        19 MAINTENANCE  Northeastern University - Huntington Ave                                                             INACTIVE   NO 
+        20 MAINTENANCE  Northeastern University - Huntington Ave                                                             INACTIVE   NO 
+
+
+Rollback complete.
+
+Check: any bike whose status counts do not add up (expect no rows)
+no rows selected
+================================================================
+NEGATIVE TESTS
+================================================================
+Row counts BEFORE the negative tests
+
+ITEM        ROW_COUNT
+---------- ----------
+BOOKINGS           17
+BIKES              25
+AUDIT_ROWS         42
+STATIONS            5
+CUSTOMERS          11
+
+--- N1: Register a customer with an email already in use (expect ORA-00001)
+N1 PASS: ORA-00001: unique constraint (YETTORIDE.UK_CUSTOMER_EMAIL) violated on table YETTORIDE.CUSTOMER columns (EMAIL)
+ORA-03301: (ORA-00001 details) row with column values (EMAIL:'aisha.patel@example.com') already exists
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N2: Insert a station with CAPACITY = 0 (expect ORA-02290)
+N2 PASS: ORA-02290: check constraint (YETTORIDE.CK_STATION_CAPACITY) violated
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N3: Book bike 6 for customer 3, who already has an open booking (expect ORA-00001)
+N3 PASS: ORA-00001: unique constraint (YETTORIDE.UX_BOOKING_ONE_OPEN) violated on table YETTORIDE.BOOKING columns (SYS_NC00010$)
+ORA-03301: (ORA-00001 details) row with column values (SYS_NC00010$:3) already exists
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N4: Book bike 19, which is in MAINTENANCE at station 4 (expect ORA-20003)
+N4 PASS: ORA-20003: This bike is in maintenance and cannot be booked
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 45
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N5: Book bike 9 (docked at station 2) with pickup station 1 (expect ORA-20005)
+N5 PASS: ORA-20005: This bike is not docked at the pickup station
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 54
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N6: Book bike 2 at station 4 after setting the station INACTIVE (expect ORA-20002)
+N6 PASS: ORA-20002: The pickup station does not exist or is not active
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 27
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N7: Drop off active booking 13 at station 5, which is full (expect ORA-20008)
+N7 PASS: ORA-20008: The drop-off station has no free dock
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 108
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N8: Drop off active booking 12 at station 3 after setting it INACTIVE (expect ORA-20007)
+N8 PASS: ORA-20007: The drop-off station does not exist or is not active
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 95
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N9: Change COMPLETED booking 1 back to ACTIVE (expect ORA-20006)
+N9 PASS: ORA-20006: Invalid booking status change
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 69
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N10: Insert a booking with status COMPLETED (expect ORA-20001)
+N10 PASS: ORA-20001: A new booking must start with status BOOKED
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 11
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N11: On completed booking 1, set DROPOFF_TIME earlier than PICKUP_TIME (expect ORA-02290)
+N11 PASS: ORA-02290: check constraint (YETTORIDE.CK_BOOKING_DROPOFF_TIME) violated
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N12: Change bike 6 to BIKE_TYPE = 'CARGO' (expect ORA-02290)
+N12 PASS: ORA-02290: check constraint (YETTORIDE.CK_BIKE_TYPE) violated
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N13: Change docked bike 6 to IN_USE without clearing its station (expect ORA-02290)
+N13 PASS: ORA-02290: check constraint (YETTORIDE.CK_BIKE_LOCATION) violated
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N14: Book bike 15, which is already BOOKED at station 3 (expect ORA-20004)
+N14 PASS: ORA-20004: This bike is not available
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 50
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N15: Pick up booking 14 with a pickup time before its booking time (expect ORA-02290)
+N15 PASS: ORA-02290: check constraint (YETTORIDE.CK_BOOKING_PICKUP_TIME) violated
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N16: Give active booking 12 a drop-off time without completing it (expect ORA-02290)
+N16 PASS: ORA-02290: check constraint (YETTORIDE.CK_BOOKING_LIFECYCLE) violated
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+--- N17: Cancel a booking made 10 minutes ago (expect ORA-20009)
+N17 PASS: ORA-20009: A booking can only be cancelled within 5 minutes of booking
+ORA-06512: at "YETTORIDE.TRG_BOOKING_VALIDATE", line 78
+ORA-04088: error during execution of trigger 'YETTORIDE.TRG_BOOKING_VALIDATE'
+
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+Row counts AFTER the negative tests (expect the same as before)
+
+ITEM        ROW_COUNT
+---------- ----------
+BOOKINGS           17
+BIKES              25
+AUDIT_ROWS         42
+STATIONS            5
+CUSTOMERS          11
+
+Stations 3 and 4 are ACTIVE again after the ROLLBACKs (expect ACTIVE)
+
+STATION_ID STATION_ST
+---------- ----------
+         3 ACTIVE    
+         4 ACTIVE    
+

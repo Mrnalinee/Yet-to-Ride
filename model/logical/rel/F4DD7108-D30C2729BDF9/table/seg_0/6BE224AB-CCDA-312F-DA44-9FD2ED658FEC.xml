@@ -1,0 +1,130 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6BE224AB-CCDA-312F-DA44-9FD2ED658FEC" name="BOOKING_AUDIT">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<commentInRDBMS><![CDATA[One row per booking status change; OLD_STATUS is null on creation]]></commentInRDBMS>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>694EB5BF-CAF3-4793-8332-7965B8F68EB4</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="BOOKING_AUDIT_ID" id="10A1B05D-6925-B6D3-75C2-990AAE718511">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>F2234B4B-9420-4CD8-1D40-1D222FF2037E</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>33A7A1A5-E461-B38F-4330-CA2C9A73EEDD</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="BOOKING_ID" id="41DA7AFA-605D-A615-D6F1-8DC0AC403CF8">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>402B04BE-EB45-5257-4D36-A068717F19E5</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>B8B1BF49-A653-149E-138F-13888830FDF2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="2A5BD5A3-30F5-CF94-E6C8-4988C00F48B2" referredColumn="FD190BF8-F03F-8C16-4840-747EC0530F94"/>
+</associations>
+</Column>
+<Column name="OLD_STATUS" id="17033A9A-3098-7507-8814-E6CA66C862BF">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>C746D861-6E7C-D46D-026C-5C9A5C16223B</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="NEW_STATUS" id="41D502EA-8F9F-FED1-4E45-0BF52A2D9629">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>DDB859C5-BE61-65F7-AA7F-7E2407424C19</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CHANGED_BY" id="9FC41E14-E32A-67A4-64EF-AC577CE564BE">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>A6901460-AD10-7191-D2BA-B7DB24846D0F</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E8C775C4-9472-46F7-540A-D69E2BC1D901</domain>
+<defaultValue>USER</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CHANGED_ON" id="D3BA225A-7EE5-7C36-4ABD-4311728BD327">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>2A9AF0E1-E008-341D-8501-2E8798B3EA95</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C30F8273-4E8F-E713-8B95-41709D6E05C8" name="PK_BOOKING_AUDIT">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>9BAB47BA-7D04-C1F4-ED1E-5BFE6342B44B</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="10A1B05D-6925-B6D3-75C2-990AAE718511"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C21BC31D-2F16-C343-E4A8-295BBE75A060" name="FK_BOOKING_AUDIT_BOOKING">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="41DA7AFA-605D-A615-D6F1-8DC0AC403CF8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_BOOKING_AUDIT_NEW_STATUS" directorySegmentName="seg_0" id="BA0951C0-9B12-541D-F797-5948ADD09CF8">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>D5C16325-52EF-63D8-0EFF-39893746D9A6</importedID>
+<rule><![CDATA[NEW_STATUS IN ('BOOKED', 'ACTIVE', 'COMPLETED', 'CANCELLED')]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

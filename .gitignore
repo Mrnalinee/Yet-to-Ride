@@ -1,0 +1,13 @@
+# Oracle cloud wallet and connection files: never commit these
+Wallet_*.zip
+*.sso
+*.p12
+*.jks
+cwallet*
+ewallet*
+tnsnames.ora
+sqlnet.ora
+
+# System files
+.DS_Store
+Thumbs.db

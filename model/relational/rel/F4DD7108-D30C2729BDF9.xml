@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="Relational_1" id="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" mainViewID="708BC7F1-A3A4-4556-3E04-1EB09792B1EB">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:15:38 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importDDLFileStamps>
+<importDDLFileStamp class="oracle.dbtools.crest.imports.DDLFileStamp">
+<fileName>datamodeler_import.sql</fileName>
+<pathName>/Users/gowrichandran7/Desktop/DMDD/Projects/YetToRide/model</pathName>
+<dbType>17</dbType>
+</importDDLFileStamp>
+</importDDLFileStamps>
+</relationalModel>

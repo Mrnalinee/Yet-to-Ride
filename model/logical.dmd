@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="logical" id="C431686D-86E8-0673-B08A-ACD4696D2CB6" version="3.5">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:15:38 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>C431686D-86E8-0673-B08A-ACD4696D2CB6</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="436BEE31-40FF-BE80-EFED-D518BD8CAD16">
+<designStoragePath>/datamodeler_import</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

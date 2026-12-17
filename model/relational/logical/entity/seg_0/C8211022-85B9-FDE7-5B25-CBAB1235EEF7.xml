@@ -1,0 +1,165 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="C8211022-85B9-FDE7-5B25-CBAB1235EEF7" name="BOOKING">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[Bookings; drop-off station and times stay null until the ride reaches that stage]]></commentInRDBMS>
+<generatorID>8A41306F-A059-50F6-1B91-D03DE7E4D84E</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="BOOKING ID" id="291684B8-DF6E-F45D-AFC4-42D4DC747DC3">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>FD190BF8-F03F-8C16-4840-747EC0530F94</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>B8B1BF49-A653-149E-138F-13888830FDF2</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CUSTOMER ID" id="B180CE5E-AEA3-DB39-9D19-99552033E187">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>D15508F5-DEB2-F3C1-48DB-581CB2ABCED4</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>2D282258-ED90-A2F3-8E98-C4B5460DF9E4</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BIKE ID" id="C3399AC1-CE4B-72E4-E50D-46863B8E93C2">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>4151FDD3-92A9-7939-C0BE-7579721339AD</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>D7411426-B87A-0CEB-9F02-448E72A9FFA2</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="PICKUP STATION ID" id="4F4AC32F-4FE9-5227-2456-B7F064F666B9">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>C6AA035A-0771-70D0-6423-2A982BFB369D</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>D9B0F3D1-1DA2-A601-D2E9-6E2C63684F9E</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="DROPOFF STATION ID" id="56ACDE22-F83A-2327-9481-37E35AA8A1E9">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>98D24053-B7E8-6B45-1A18-2D294262654C</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>D9B0F3D1-1DA2-A601-D2E9-6E2C63684F9E</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BOOKING TIME" id="DD00C21D-5374-FCE2-BBE0-01DAC1AB6829">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>5FCE75E9-4F93-81DC-32B6-CEDE5D303972</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="PICKUP TIME" id="FC5F0750-7612-0E40-90C2-7AB596D40540">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>FC94C856-D926-A791-2E3D-C6FA84526EB5</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="DROPOFF TIME" id="98293C3A-4176-EF10-BD07-6B205713EC5D">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>6651098A-8EAC-39FE-4289-09E9D479C6E4</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BOOKING STATUS" id="9921FB43-4710-B558-AFD6-91F38EDE886B">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>A11A2DFE-A4C7-0CB9-2A30-5155A019CB75</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<defaultValue>&apos;BOOKED&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="110D665B-3533-2878-E706-94B6A7C430D7" name="PK BOOKING">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>6108EF6F-8C5F-8042-4E8B-D7C9290BF8D0</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>291684B8-DF6E-F45D-AFC4-42D4DC747DC3</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

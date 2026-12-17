@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="YetToRide" id="A336F1E1-A75D-C26F-A873-536CAD851310" version="3.5">
+<createdBy>Mrnal</createdBy>
+<createdTime>2026-12-13 22:09:22 UTC</createdTime>
+<ownerDesignName>YetToRide</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>A336F1E1-A75D-C26F-A873-536CAD851310</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="BBF37ACD-278E-3E7E-8E3A-49D9FD0728F4">
+<designStoragePath>C:\datamodeler_import</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

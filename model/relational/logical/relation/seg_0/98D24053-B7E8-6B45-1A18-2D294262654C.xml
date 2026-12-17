@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="dropoff at" directorySegmentName="seg_0" id="98D24053-B7E8-6B45-1A18-2D294262654C">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>AF7CE1DB-596D-A9C6-B8B6-7CB794ECCA45</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<sourcePk>C54A71CE-556E-2CC8-4400-D8BFD12FA254</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>5C898B9F-C6F4-ACCB-81F5-922A285618AC</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>C8211022-85B9-FDE7-5B25-CBAB1235EEF7</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

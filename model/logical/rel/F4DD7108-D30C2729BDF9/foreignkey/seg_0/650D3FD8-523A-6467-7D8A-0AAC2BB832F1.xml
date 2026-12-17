@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="650D3FD8-523A-6467-7D8A-0AAC2BB832F1" containerWithKeyObject="8A41306F-A059-50F6-1B91-D03DE7E4D84E" localFKIndex="D906A808-02A2-0540-FEBA-70C323D730AA" name="FK_BOOKING_PICKUP_STATION">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>F30BBDBD-1F90-C9A8-C2F6-2BC5577F2E79</importedID>
+<referredTableLongName>STATION</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>EEE6325D-72E5-272C-DCF3-F6A73D7AE6C5</referredTableID>
+<keyObject>468A68A8-EEEA-5E8E-3B84-393987375DC8</keyObject>
+<referredKeyID>468A68A8-EEEA-5E8E-3B84-393987375DC8</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>STATION_ID</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

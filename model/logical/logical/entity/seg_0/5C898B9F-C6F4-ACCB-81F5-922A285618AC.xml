@@ -1,0 +1,114 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="5C898B9F-C6F4-ACCB-81F5-922A285618AC" name="STATION">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[Docking stations; CAPACITY is the number of docks]]></commentInRDBMS>
+<generatorID>EEE6325D-72E5-272C-DCF3-F6A73D7AE6C5</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="STATION ID" id="D9B0F3D1-1DA2-A601-D2E9-6E2C63684F9E">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>E927E3DB-A87E-25EF-52DA-3676B57120B6</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="STATION NAME" id="D3A03307-58C6-5B89-4DBD-EF73BB1AC127">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>B221DEBF-5475-0B86-8445-ECE38F348BE5</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>559C243B-DBB7-5517-99F6-B7FDD31618EB</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="ADDRESS" id="68143B70-B3D4-DA0A-178A-FA4BBDC52D87">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>56ACCC52-9A77-264A-CC23-7EE095B29AFC</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D1D078A8-8D95-7BF6-494E-FFB375020A2F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CAPACITY" id="9CD0041A-E8BA-1898-B540-59D04B323AB4">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>839C0A5A-8DB7-65A0-CB14-24F1AA6987FE</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>7FA67731-BFC9-32A1-2BF2-C65388C203D1</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="STATION STATUS" id="B5C0168C-3EFF-C798-E117-04A1414669DA">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>E1F0332F-4CA4-13EE-B301-4D9936A9E8B0</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<defaultValue>&apos;ACTIVE&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="C54A71CE-556E-2CC8-4400-D8BFD12FA254" name="PK STATION">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>468A68A8-EEEA-5E8E-3B84-393987375DC8</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>D9B0F3D1-1DA2-A601-D2E9-6E2C63684F9E</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="494C38C2-89B1-9BE9-44C7-D8FFF7ED76BB" name="UK STATION NAME">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>67EB40BE-85AC-5A6C-F12E-3C07764BF929</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>D3A03307-58C6-5B89-4DBD-EF73BB1AC127</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

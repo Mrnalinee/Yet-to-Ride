@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="docks" directorySegmentName="seg_0" id="D6DECC39-B056-D923-79B2-8FED2C892C6F">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>48241426-8953-F9A7-095A-A3216E96FAF4</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<sourcePk>C54A71CE-556E-2CC8-4400-D8BFD12FA254</sourcePk>
+<identifying>false</identifying>
+<optionalSource>true</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>5C898B9F-C6F4-ACCB-81F5-922A285618AC</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>4CE003EE-5761-2F18-2D87-D6C5AEA4BCF7</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

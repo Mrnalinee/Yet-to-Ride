@@ -1,0 +1,91 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="4CE003EE-5761-2F18-2D87-D6C5AEA4BCF7" name="BIKE">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[Bikes; CURRENT_STATION_ID is null only while the bike is IN_USE]]></commentInRDBMS>
+<generatorID>0D1369FA-FD75-4D04-575A-8FBB272B1E58</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="BIKE ID" id="D7411426-B87A-0CEB-9F02-448E72A9FFA2">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>BA984CCF-B607-7F65-B3CD-8CDB390A56B7</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BIKE TYPE" id="10CA71B7-A74D-F0D0-99A8-6FC2432E4A70">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>976AB17C-32C5-B214-9C5D-BACFCDE88E96</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="BIKE STATUS" id="8348CC48-F6FE-4C23-3AE4-E0C94F489539">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>2C1C6CE4-53CB-7C9E-25C7-72BD2C30BD53</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>91C55B2A-EA94-539B-8E7D-FE160B8A86DC</domain>
+<defaultValue>&apos;AVAILABLE&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CURRENT STATION ID" id="82E017C0-D8CF-1F5C-5D13-0D6630410252">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>D6DECC39-B056-D923-79B2-8FED2C892C6F</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<referedAttribute>D9B0F3D1-1DA2-A601-D2E9-6E2C63684F9E</referedAttribute>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="E76596E4-6EF9-E07E-B9C9-EB76A96878DB" name="PK BIKE">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>D76D14ED-7590-0305-01CA-7BC9EEC4BBB2</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>D7411426-B87A-0CEB-9F02-448E72A9FFA2</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

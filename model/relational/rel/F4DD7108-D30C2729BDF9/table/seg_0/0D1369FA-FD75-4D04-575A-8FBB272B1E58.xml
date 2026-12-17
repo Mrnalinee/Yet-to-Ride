@@ -1,0 +1,121 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0D1369FA-FD75-4D04-575A-8FBB272B1E58" name="BIKE">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:32 UTC</createdTime>
+<commentInRDBMS><![CDATA[Bikes; CURRENT_STATION_ID is null only while the bike is IN_USE]]></commentInRDBMS>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>EF4829BF-A9E2-063A-364E-4ACF0A4063E6</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="BIKE_ID" id="BA984CCF-B607-7F65-B3CD-8CDB390A56B7">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>853254D3-7055-DEF7-3741-5F6EC2C019C3</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<autoIncrementOrder>false</autoIncrementOrder>
+</Column>
+<Column name="BIKE_TYPE" id="976AB17C-32C5-B214-9C5D-BACFCDE88E96">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>E77150AA-C903-CA0B-58AB-12FCCF02EEE6</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="BIKE_STATUS" id="2C1C6CE4-53CB-7C9E-25C7-72BD2C30BD53">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>8AEA37D1-8088-1C21-D6FA-328E9248242A</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>91C55B2A-EA94-539B-8E7D-FE160B8A86DC</domain>
+<defaultValue>&apos;AVAILABLE&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="CURRENT_STATION_ID" id="C32CEA9D-E333-35C5-BB51-2A8D9643995D">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>22109727-BF9D-0C21-4802-DE619E6F7116</importedID>
+<nullsAllowed>true</nullsAllowed>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>41F8FADB-1EF5-2E68-60A4-7F4C32EF0D60</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="48241426-8953-F9A7-095A-A3216E96FAF4" referredColumn="E927E3DB-A87E-25EF-52DA-3676B57120B6"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="D76D14ED-7590-0305-01CA-7BC9EEC4BBB2" name="PK_BIKE">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>FAECB3D6-6915-DDF8-6E3B-B23A50956843</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="BA984CCF-B607-7F65-B3CD-8CDB390A56B7"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="BBB801E4-8FDA-CF31-F6C8-73B1D624F699" name="FK_BIKE_STATION">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C32CEA9D-E333-35C5-BB51-2A8D9643995D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="CK_BIKE_TYPE" directorySegmentName="seg_0" id="E9025C0D-EA3A-966C-5E3F-FD3A6E8005CF">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>D4BA57D5-003E-91AC-EE64-7C3B58F88DA3</importedID>
+<rule><![CDATA[BIKE_TYPE IN ('CLASSIC', 'ELECTRIC')]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_BIKE_STATUS" directorySegmentName="seg_0" id="8AC5DE9E-DFC7-266E-07EE-6B7BCBC4C7F6">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>E9C610CD-E330-3E96-0422-E257D114013B</importedID>
+<rule><![CDATA[BIKE_STATUS IN ('AVAILABLE', 'BOOKED', 'IN_USE', 'MAINTENANCE')]]></rule>
+</tableCheckConstraint>
+<tableCheckConstraint name="CK_BIKE_LOCATION" directorySegmentName="seg_0" id="DA79FEF9-2291-B4CC-E067-0F23DCCD9A2A">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>relational</ownerDesignName>
+<importedID>39F589FF-8405-85A5-355F-E2412CEF4935</importedID>
+<rule><![CDATA[(BIKE_STATUS = 'IN_USE' AND CURRENT_STATION_ID IS NULL) OR (BIKE_STATUS <> 'IN_USE' AND CURRENT_STATION_ID IS NOT NULL)]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

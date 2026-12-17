@@ -1,0 +1,4 @@
+Put here after building in Data Modeler:
+- YetToRide.dmd and the YetToRide/ folder (commit both, together)
+- logical.pdf
+- relational.pdf

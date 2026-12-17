@@ -1,0 +1,140 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="39767971-3881-DDE2-F845-24B621DA76A1" name="CUSTOMER">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<commentInRDBMS><![CDATA[Registered riders with contact details and membership type]]></commentInRDBMS>
+<generatorID>D85EE5A1-CC99-FD95-7805-F9EF82879834</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="CUSTOMER ID" id="2D282258-ED90-A2F3-8E98-C4B5460DF9E4">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>FFDF7800-265C-E543-71CD-D5BFB62C4B61</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<domain>D0FFA9F1-40CD-E82A-EA66-D0465C25A96A</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="FIRST NAME" id="C8CCDBBE-F092-73A6-3F77-9DDB7FDA7BD1">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>EEFAEA66-D78D-7956-6797-9744B484575E</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E8C775C4-9472-46F7-540A-D69E2BC1D901</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="LAST NAME" id="86B3C334-3198-14B6-3054-1B0386D8EE02">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>DC0BEC84-BFD3-8130-CACF-F2BB74E063BF</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>E8C775C4-9472-46F7-540A-D69E2BC1D901</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="EMAIL" id="48B9BC4A-B589-CC3D-E4CD-FFABE3701FF5">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>5DA1DAD8-7CBB-DDCE-454A-08B06A8B3106</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>559C243B-DBB7-5517-99F6-B7FDD31618EB</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="PHONE" id="C9D0C501-106C-FC6C-91C3-4A8ACAFFB3E3">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>7DC0720E-F3E1-CB1E-BE5F-734630465B87</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>CC94376C-50AD-79E6-F2F0-288743D912AB</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="MEMBERSHIP TYPE" id="4B35ED0A-942B-C6FF-8B9F-403BA7119374">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>221D0BF2-C1D1-6BEF-1ED3-A6A70B037006</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>D25CCECA-A339-B3C5-97E8-4EB119527B4F</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="CREATED DATE" id="C9D8A341-5CB8-ABA5-2CE0-CCCC15B2BCD6">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>8B13325D-1A21-D8C9-78C5-5840404F2012</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<use>0</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<domain>71CEB916-158F-0499-1BB6-573D2452BF69</domain>
+<defaultValue>SYSDATE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="93D1263C-36C1-CF87-FC75-06DA5C5D261C" name="PK CUSTOMER">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>022131F0-8984-611F-9B2E-6BEDAB0B0762</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>2D282258-ED90-A2F3-8E98-C4B5460DF9E4</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="D82D6EA7-06D1-D88B-34C8-B4777ED77C8B" name="UK CUSTOMER EMAIL">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>3CE8D0D0-78C8-EE1B-CCF7-B3350AC22151</generatorID>
+<ownerDesignName>logical</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>48B9BC4A-B589-CC3D-E4CD-FFABE3701FF5</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="521534C9-3DDB-B9FB-856C-711B446F3A53" containerWithKeyObject="8A41306F-A059-50F6-1B91-D03DE7E4D84E" localFKIndex="1493BCA0-F56C-1BB4-9BDE-C94873BC249A" name="FK_BOOKING_CUSTOMER">
+<sourceDDLFile>datamodeler_import.sql</sourceDDLFile>
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:33 UTC</createdTime>
+<ownerDesignName>logical</ownerDesignName>
+<importedID>D26A2946-A10D-9DC5-81A7-CD1C332286AE</importedID>
+<referredTableLongName>CUSTOMER</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>D85EE5A1-CC99-FD95-7805-F9EF82879834</referredTableID>
+<keyObject>022131F0-8984-611F-9B2E-6BEDAB0B0762</keyObject>
+<referredKeyID>022131F0-8984-611F-9B2E-6BEDAB0B0762</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>CUSTOMER_ID</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="booked in" directorySegmentName="seg_0" id="4151FDD3-92A9-7939-C0BE-7579721339AD">
+<createdBy>gowrichandran7</createdBy>
+<createdTime>2026-12-13 21:21:42 UTC</createdTime>
+<generatorID>595C49B7-E5A3-3477-EFA6-7E30CE12926D</generatorID>
+<ownerDesignName>relational</ownerDesignName>
+<engineerTo>
+<item key="F4DD7108-2D3B-3D28-8CAF-D30C2729BDF9" value="true"/>
+</engineerTo>
+<sourcePk>E76596E4-6EF9-E07E-B9C9-EB76A96878DB</sourcePk>
+<identifying>false</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>true</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>4CE003EE-5761-2F18-2D87-D6C5AEA4BCF7</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>C8211022-85B9-FDE7-5B25-CBAB1235EEF7</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

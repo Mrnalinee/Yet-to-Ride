@@ -1,0 +1,9 @@
+# Store all text files the same way on Windows and Mac
+* text=auto
+
+# Never merge or change these: Git cannot merge them safely
+*.dmd binary
+model/YetToRide/** binary
+*.pdf binary
+*.docx binary
+*.png binary
